@@ -4,7 +4,8 @@
 
 {
 const { render, esc, fmtDay, dayDate, findReseau, MUTUELLES, norm, TODAY, SOUPLES, LENTILLES } = window.EYEX;
-const OCR_BASE = new URL('./ocr/', location.href).href;
+// Les fichiers de l'outil de lecture sont à la racine du site, à côté de index.html.
+const OCR_BASE = new URL('./', location.href).href;
 let tessLoading = null;
 
 function loadTesseract() {
