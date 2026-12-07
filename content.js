@@ -1,0 +1,173 @@
+// Contenu des pages d'information (texte simple, aucun HTML venant de l'extérieur).
+window.INFOS = {
+  urgences: {
+    title: 'Urgent ou pas ?',
+    intro: 'Les troubles de la vision les plus connus, leurs signes, et quand consulter.',
+    blocks: [
+      { t: 'legend' },
+      { t: 'urg', kind: 'red', title: 'Urgences tout de suite', items: [
+        ['Décollement ou déchirure de rétine', 'La rétine se décolle ou se déchire, plus fréquent chez les myopes ou après un choc.', 'flashs lumineux, apparition soudaine de mouches, voile devant l\'œil.'],
+        ['Crise de glaucome aigu', 'La pression dans l\'œil monte brutalement.', 'œil rouge très douloureux, vision floue avec halos, mal de tête, nausées.'],
+        ['Perte brutale de la vue', '', 'vue qui baisse ou disparaît d\'un coup, vision double soudaine.'],
+        ['Choc ou produit chimique dans l\'œil', '', 'rincer abondamment à l\'eau, puis urgences.']
+      ], foot: 'Appelez le 15 ou le 112, ou allez aux urgences ophtalmologiques.' },
+      { t: 'urg', kind: 'warn', title: 'Consulter rapidement', items: [
+        ['DMLA', 'Le centre de la rétine (macula) s\'abîme, surtout après 50 ans.', 'lignes droites déformées, baisse de la vue, taches noires.'],
+        ['Rétinopathie diabétique', 'Le diabète abîme les petits vaisseaux de la rétine.', 'baisse de la vision et du champ visuel, taches noires, vision trouble.'],
+        ['Œil rouge et douloureux avec des lentilles', '', 'douleur, gêne à la lumière, vue floue. Retirez vos lentilles et consultez le jour même.']
+      ], foot: 'Appelez votre ophtalmologue et précisez que c\'est urgent.' },
+      { t: 'urg', kind: 'ok', title: 'Rendez-vous classique', items: [
+        ['Glaucome chronique', 'Le nerf optique s\'abîme lentement, souvent à cause d\'une pression trop forte dans l\'œil.', 'le champ visuel se réduit peu à peu, sans douleur.'],
+        ['Kératocône', 'La cornée se déforme en pointe, souvent dès l\'adolescence.', 'baisse de la vision, images déformées, vision double en cachant un œil.'],
+        ['Cataracte', 'Le cristallin devient opaque avec l\'âge.', 'vue qui baisse et se voile, vision double en cachant un œil.'],
+        ['Myodésopsies (corps flottants)', 'De petites opacités flottent dans le gel de l\'œil. Sans gravité.', '« mouches volantes » qui suivent le regard. Si elles apparaissent d\'un coup avec des flashs : urgences.'],
+        ['Conjonctivite', 'Inflammation de la conjonctive, virale, bactérienne ou allergique.', 'œil rouge et irrité, brûlures. Médecin généraliste ou pharmacien.'],
+        ['Chalazion', 'Une glande de la paupière s\'enflamme et forme un petit kyste.', 'boule sous la paupière.'],
+        ['Ptérygion', 'Une petite peau triangulaire pousse depuis le coin de l\'œil vers la cornée.', 'gêne visuelle quand il avance.']
+      ], foot: 'Prenez rendez-vous chez l\'ophtalmologue, sauf mention contraire.' },
+      { t: 'small', text: 'Ces repères aident à s\'orienter, ils ne remplacent pas un avis médical. En cas de doute, consultez.' },
+      { t: 'link', go: 'vue', text: 'Lire son ordonnance : myopie, astigmatisme…' }
+    ]
+  },
+  vue: {
+    title: 'Lire son ordonnance',
+    blocks: [
+      { t: 'h2', text: 'Lire son ordonnance, en simple' },
+      { t: 'card', lines: ['OD = œil droit, OG = œil gauche. Les chiffres sont en dioptries : plus ils sont loin de zéro, plus la correction est forte.'] },
+      { t: 'card', title: 'Myopie', lines: ['Vous voyez flou de loin, net de près.', 'Sur l\'ordonnance : un chiffre négatif, ex. −2,00'], link: ['freination', 'Enfant myope ? Les verres de freination'] },
+      { t: 'card', title: 'Hypermétropie', lines: ['Vos yeux forcent pour voir net, surtout de près : fatigue, maux de tête.', 'Sur l\'ordonnance : un chiffre positif, ex. +1,50'] },
+      { t: 'card', title: 'Astigmatisme', lines: ['La vue est un peu déformée ou floue, de loin comme de près.', 'Sur l\'ordonnance : un chiffre entre parenthèses et un angle, ex. (−0,75) 90°'] },
+      { t: 'card', title: 'Presbytie', lines: ['Avec l\'âge, souvent vers 45 ans, lire de près devient difficile : on tend le bras.', 'Sur l\'ordonnance : une addition, ex. Add +2,00'] },
+      { t: 'note', kind: 'soft', text: 'Exemple complet : OD −1,25 (−0,50) 180° Add +2,00 = œil droit un peu myope, léger astigmatisme, et presbyte.' }
+    ]
+  },
+  traitements: {
+    title: 'Les traitements de verres',
+    intro: 'Ils protègent vos verres et améliorent votre confort. Ce sont eux, avec l\'amincissement, qui font varier le prix d\'une gamme à l\'autre.',
+    blocks: [
+      { t: 'card', title: 'Durci', badge: 'Inclus en 100 % Santé', lines: ['Une couche qui protège le verre des rayures du quotidien.'], plus: ['Verres qui restent nets plus longtemps.'], moins: ['Ne rend pas le verre inrayable.'] },
+      { t: 'card', title: 'Antireflet', badge: 'Inclus en 100 % Santé', lines: ['Supprime les reflets sur le verre, pour vous comme pour les gens en face.'], plus: ['Vision plus nette, moins d\'éblouissement la nuit et sur écran.'], moins: ['Version simple : les traces et la poussière se voient vite.'] },
+      { t: 'card', title: 'Antireflet haut de gamme', lines: ['L\'antireflet, plus des couches anti-poussière, anti-traces de doigts, anti-pluie et anti-buée, anti-UV.'], plus: ['Verres beaucoup plus faciles à nettoyer.'], moins: ['Plus cher : en panier libre uniquement.'] },
+      { t: 'card', title: 'Filtre lumière bleue dans la masse', lines: ['Le filtre est dans la matière du verre.'], plus: ['Pas de reflet coloré, ne s\'use pas.'], moins: ['Légère teinte jaune possible, souvent plus cher.'] },
+      { t: 'card', title: 'Filtre lumière bleue en surface', lines: ['Une couche ajoutée sur le verre, qui renvoie une partie de la lumière bleue.'], plus: ['Verre bien clair, souvent moins cher.'], moins: ['Reflet bleuté visible, peut s\'abîmer avec le temps.'] },
+      { t: 'small', text: 'Votre opticien vous aide à choisir les traitements utiles selon votre usage (écrans, conduite de nuit, sport…).' }
+    ]
+  },
+  solaires: {
+    title: 'Seconde paire et solaires',
+    intro: 'Une seconde paire de soleil à votre vue ? Voici les options qu\'on vous proposera en magasin.',
+    blocks: [
+      { t: 'card', title: 'Teinte classique', lines: ['Plus la catégorie est élevée, plus le verre est foncé : la catégorie 3 convient à la plupart des usages. La catégorie 4 est interdite pour conduire.'], plus: ['Simple, efficace, le moins cher.'], moins: ['N\'enlève pas les reflets éblouissants.'] },
+      { t: 'card', title: 'Polarisé', lines: ['Un filtre bloque les reflets éblouissants de l\'eau, de la route mouillée ou de la neige, comme un store qui ne laisse passer que la lumière utile.'], plus: ['Idéal pour conduire, la mer, la montagne.'], moins: ['Certains écrans peuvent paraître noirs selon l\'angle. Plus cher.'] },
+      { t: 'card', title: 'Miroité', lines: ['Un effet miroir sur l\'avant du verre renvoie une partie de la lumière.'], plus: ['Look tendance, confort en très forte lumière.'], moins: ['Les traces se voient, la couche peut se rayer.'] },
+      { t: 'card', title: 'Antireflet face interne', lines: ['Supprime les reflets de la lumière qui arrive de derrière vous et se reflète à l\'intérieur du verre.'], plus: ['Recommandé pour les fortes corrections.'], moins: ['Option en supplément.'] },
+      { t: 'note', kind: 'soft', text: 'Sans mention médicale sur l\'ordonnance, la paire solaire n\'est pas remboursée. Le tout-en-un : les verres photochromiques, pris en charge comme des verres correcteurs.' }
+    ]
+  },
+  freination: {
+    title: 'Les verres de freination de la myopie',
+    intro: 'Chez l\'enfant, la myopie augmente souvent chaque année. Des verres spéciaux existent pour ralentir cette évolution.',
+    blocks: [
+      { t: 'card', title: 'Comment ça marche ?', lines: ['Le centre du verre corrige la vue normalement. Le tour du verre envoie un signal à l\'œil qui l\'aide à moins s\'allonger, et donc la myopie à moins augmenter.'] },
+      { t: 'card', title: 'Pour qui ?', lines: ['Les enfants et adolescents myopes dont la myopie évolue. C\'est l\'ophtalmologue qui décide si c\'est adapté.'] },
+      { t: 'card', title: 'Pour que ça marche', check: ['Porter les lunettes toute la journée, tous les jours.', 'Un suivi régulier chez l\'ophtalmologue, souvent tous les 6 mois.', 'Du temps dehors, à la lumière du jour, chaque jour.', 'Des pauses pendant les écrans et la lecture de près.'] },
+      { t: 'card', title: 'Remboursement par la Sécurité sociale', lines: ['Depuis juin 2025, la Sécu rembourse une partie du prix de certains verres de freination si toutes ces conditions sont réunies :'], check: ['L\'enfant a entre 5 ans et moins de 16 ans.', 'Sa myopie est forte (−6 ou plus) ou évolue vite (environ −0,50 par an).', 'Les verres sont prescrits par un ophtalmologiste.', 'Le modèle fait partie de ceux remboursés : votre opticien vous le confirme sur le devis.'] },
+      { t: 'note', kind: 'beige', text: 'Les premières semaines : évitez de les porter pour le sport, le vélo, la trottinette et dans les escaliers, le temps de s\'habituer.' }
+    ]
+  },
+  conseils: {
+    title: 'Prendre soin de ses yeux',
+    blocks: [
+      { t: 'h2', text: 'Enfants : limiter ou retarder la myopie' },
+      { t: 'card', title: 'Jouer dehors, à la lumière du jour', lines: ['La lumière naturelle aide l\'œil à grandir correctement et limite le risque de myopie. L\'idéal : environ 2 heures dehors par jour.'] },
+      { t: 'card', title: 'Limiter les écrans', lines: ['Regarder longtemps de près oblige l\'œil à travailler sur une courte distance, ce qui favorise la myopie. Faites faire des pauses.'] },
+      { t: 'card', title: 'Surveiller les poussées de croissance', lines: ['La myopie peut évoluer plus vite quand l\'enfant grandit beaucoup : un contrôle régulier permet de réagir à temps.'] },
+      { t: 'h2', text: 'Adultes : la règle des 20-20-20' },
+      { t: 'note', kind: 'soft', text: 'Toutes les 20 minutes, regardez à au moins 6 mètres (20 pieds) pendant 20 secondes. Vos yeux se reposent, surtout lors d\'un travail prolongé sur écran.' },
+      { t: 'card', title: 'Bien installer son poste', check: ['Écran à une distance d\'un bras tendu, le haut au niveau des yeux.', 'Lumière douce, sans fenêtre dans le dos ni en face de l\'écran.', 'Pensez à cligner des yeux : devant un écran, on cligne beaucoup moins.'] }
+    ]
+  },
+  devis: {
+    title: 'Comprendre et comparer un devis',
+    blocks: [
+      { t: 'note', kind: 'soft', text: 'L\'opticien doit vous remettre un devis écrit avant l\'achat. Ce devis contient toujours au moins une offre 100 % Santé.' },
+      { t: 'card', title: 'Les lignes d\'un devis', check: ['Monture : son prix, et le remboursement limité à 100 € maximum.', 'Verres OD et OG : type et gamme, un prix par verre.', 'Base de remboursement Sécu : le tarif de référence, très faible en panier libre.', 'Part mutuelle estimée, puis reste à charge : ce que vous paierez.'] },
+      { t: 'card', title: 'Bien comparer deux devis', check: ['Comparez à équipement équivalent : même type de verres et même gamme.', 'Regardez le reste à charge, pas seulement le prix total.', 'Vérifiez les traitements inclus (antireflet, amincissement…).'] },
+      { t: 'small', text: 'Bientôt : scannez vos devis pour une explication ligne par ligne.' }
+    ]
+  },
+  aides: {
+    title: 'Les aides pour payer ses lunettes',
+    blocks: [
+      { t: 'card', title: 'La Complémentaire santé solidaire', lines: ['Une mutuelle proposée par l\'Assurance maladie aux personnes aux revenus modestes. Selon vos revenus, elle est gratuite ou payante ; dans ce cas, le montant dépend de votre âge et reste inférieur à 1 € par jour.'], check: ['Lunettes 100 % Santé sans rien payer, et sans avance de frais.', 'Elle se demande sur votre compte Ameli ou auprès de votre caisse.'] },
+      { t: 'card', title: 'Les aides exceptionnelles', lines: ['Votre caisse d\'Assurance maladie ou votre mutuelle peuvent parfois verser une aide ponctuelle si le reste à charge est trop lourd.'] },
+      { t: 'card', title: 'Les aides locales', lines: ['Le CCAS de votre mairie peut aussi aider, selon votre situation.'] }
+    ]
+  },
+  casse: {
+    title: 'Lunettes cassées ou perdues',
+    blocks: [
+      { t: 'card', title: 'Ce qu\'il faut savoir', lines: ['Sauf contrat particulier, la mutuelle ne rembourse pas une nouvelle paire avant la date prévue, même si vos lunettes sont cassées ou perdues.'] },
+      { t: 'card', title: 'Les exceptions', check: ['Moins de 6 ans : renouvellement possible dès 6 mois si la monture n\'est plus adaptée au visage. Certaines mutuelles ne remboursent alors pas la monture.', 'Votre vue a changé (0,50 dioptrie au total ou plus) : renouvellement anticipé possible.'] },
+      { t: 'card', title: 'Les bons réflexes', check: ['Vérifiez si votre magasin vous a proposé une garantie casse : en général 2 ans, selon la formule.', 'Certaines mutuelles et assurances incluent une garantie casse ou perte.', 'Lunettes d\'enfant cassées à l\'école : l\'assurance scolaire peut prendre en charge.', 'Vol ou perte : votre assurance peut rembourser sur présentation de la facture d\'origine ou d\'une facture pro forma établie par votre opticien.', 'Gardez toujours votre facture et votre ordonnance.'] }
+    ]
+  },
+  chirurgie: {
+    title: 'La chirurgie de la myopie',
+    blocks: [
+      { t: 'card', title: 'Le principe', lines: ['Un laser modifie la forme de la cornée pour corriger la vue. Pour les très fortes corrections, on peut aussi poser un implant dans l\'œil.'] },
+      { t: 'card', title: 'Pour qui ?', check: ['Adultes, en général à partir de 18 ans.', 'Une vue stable depuis au moins 1 à 2 ans.', 'Un bilan chez un ophtalmologiste chirurgien dit si c\'est possible.'] },
+      { t: 'card', title: 'Avantages et limites', plus: ['Plus de lunettes ni de lentilles au quotidien dans la plupart des cas.'], moins: ['Non remboursée par la Sécurité sociale ; certaines mutuelles prévoient un forfait.', 'Ne protège pas de la presbytie qui arrivera avec l\'âge.'] }
+    ]
+  },
+  securite: {
+    title: 'Lunettes de sécurité au travail',
+    blocks: [
+      { t: 'card', title: 'Le principe', lines: ['Si votre travail demande des lunettes de protection, votre employeur doit vous les fournir, adaptées à votre vue si vous portez des lunettes.'] },
+      { t: 'card', title: 'Comment faire ?', check: ['Parlez-en à votre responsable ou au service de santé au travail.', 'L\'employeur prend en charge les lunettes de protection : elles ne passent pas par votre mutuelle.'] },
+      { t: 'note', kind: 'soft', text: 'Des lunettes classiques ne protègent pas des chocs ou des projections.' }
+    ]
+  },
+  lexique: {
+    title: 'Le petit lexique',
+    blocks: [{ t: 'lexique', items: [
+      ['Addition (Add)', 'Correction ajoutée pour voir de près, en cas de presbytie.'],
+      ['Base de remboursement (BRSS)', 'Le tarif de référence sur lequel la Sécu calcule son remboursement.'],
+      ['Classe A / classe B', 'Classe A : équipements 100 % Santé, sans reste à charge. Classe B : panier libre.'],
+      ['Contrat responsable', 'La plupart des mutuelles : elles respectent des règles, comme le plafond de 100 € pour la monture.'],
+      ['Dioptrie', 'L\'unité de mesure de la correction.'],
+      ['OD / OG', 'Œil droit / œil gauche.'],
+      ['Panier libre', 'Montures et verres hors 100 % Santé, avec un reste à charge possible.'],
+      ['Reste à charge (RAC)', 'Ce qui reste à payer après la Sécu et la mutuelle.'],
+      ['Réseau de soins', 'Opticiens partenaires de votre mutuelle, avec des prix négociés.'],
+      ['Tiers payant', 'Vous n\'avancez pas la part payée par la Sécu et la mutuelle.'],
+      ['Unifocal / progressif', 'Unifocal : une seule distance. Progressif : loin, intermédiaire et près dans le même verre.']
+    ] }]
+  }
+};
+window.QUIZ = {
+  lunettes: [
+    ['Avec le 100 % Santé, je n\'ai le choix qu\'entre deux ou trois montures.', false, 'Chaque opticien doit proposer au moins 17 modèles de montures adultes en 100 % Santé, chacun en deux couleurs.'],
+    ['Sauf contrat particulier, la mutuelle rembourse la monture jusqu\'à 100 € maximum.', true, 'C\'est la règle des contrats responsables, la grande majorité des mutuelles.'],
+    ['À 14 ans, je peux faire recontrôler ma vue en magasin avec mon ordonnance.', false, 'Avant 16 ans, l\'ordonnance n\'est valable qu\'un an et le contrôle se fait en général chez l\'ophtalmologue ou l\'orthoptiste.'],
+    ['Les verres photochromiques sont pris en charge comme des verres correcteurs.', true, 'Ils corrigent la vue : la mutuelle les prend en charge, dans la limite du forfait.'],
+    ['Mes lunettes de soleil à ma vue sont toujours remboursées.', false, 'Seulement dans certains cas médicaux, avec une mention spéciale de l\'ophtalmologue sur l\'ordonnance.'],
+    ['Mes lunettes ont plus d\'un an et ma correction a changé de 0,50 au total : je peux en avoir de nouvelles prises en charge.', true, 'À partir de 16 ans, un changement de correction d\'au moins 0,50 dioptrie au total permet un renouvellement anticipé.']
+  ],
+  lentilles: [
+    ['La Sécurité sociale rembourse toujours les lentilles.', false, 'Seulement dans certains cas notés par l\'ophtalmo (kératocône, forte myopie…). Sinon, seule la mutuelle les prend en charge.'],
+    ['Une ordonnance de lentilles est valable aussi longtemps qu\'une ordonnance de lunettes.', false, 'Elle est valable 1 an avant 16 ans et 3 ans à partir de 16 ans, contre 5 ans pour des lunettes entre 16 et 42 ans.'],
+    ['Je peux prendre ma douche avec mes lentilles si je ferme bien les yeux.', false, 'Jamais d\'eau avec des lentilles : ni douche, ni piscine, ni plage. L\'eau du robinet peut provoquer une infection grave.'],
+    ['Les lentilles d\'essai sont gratuites en magasin.', true, 'Votre opticien vous les fait tester avant tout achat.'],
+    ['Une lentille journalière peu portée peut se remettre le lendemain.', false, 'Une journalière se jette dès qu\'on la retire : elle ne se remet jamais.'],
+    ['La correction de mes lentilles est toujours la même que celle de mes lunettes.', false, 'Les lunettes sont un peu devant l\'œil, les lentilles directement dessus : la correction peut changer, surtout si elle est forte.'],
+    ['Le forfait lentilles de ma mutuelle se remet à zéro chaque année.', true, 'Il est annuel : pensez à l\'utiliser avant la fin de l\'année.']
+  ],
+  audition: [
+    ['Avec le 100 % Santé, des appareils auditifs peuvent ne rien me coûter.', true, 'Les appareils 100 % Santé sont entièrement pris en charge par la Sécu et une mutuelle responsable.'],
+    ['Le prix des appareils auditifs 100 % Santé est plafonné.', true, 'Leur prix ne peut pas dépasser un plafond fixé : 950 € par oreille pour un adulte.'],
+    ['Je peux faire renouveler mes appareils auditifs avec une prise en charge tous les 2 ans.', false, 'Le renouvellement pris en charge est possible tous les 4 ans.'],
+    ['Avec des appareils rechargeables, je n\'ai plus de piles à acheter.', true, 'Les piles coûtent environ 70 € par an : le rechargeable évite cette dépense.'],
+    ['Avant 20 ans, la Sécurité sociale rembourse davantage les appareils auditifs.', true, 'La prise en charge est plus élevée avant 20 ans, et aussi pour les personnes malvoyantes.']
+  ]
+};

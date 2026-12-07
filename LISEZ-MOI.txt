@@ -1,0 +1,14 @@
+TYSENS - mise en ligne sur Vercel (sans terminal)
+
+1. Sur github.com : bouton "+" > "New repository", nom : eyexplain, puis "Create repository".
+2. Cliquez "uploading an existing file", glissez TOUS les fichiers de ce dossier, y compris le dossier "ocr" (outil de lecture des scans)
+   (pas le dossier lui-même), puis "Commit changes".
+3. Sur vercel.com : "Add New..." > "Project", importez le dépôt "eyexplain",
+   laissez tous les réglages par défaut (Framework : Other), puis "Deploy".
+4. Vercel vous donne une adresse du type https://eyexplain.vercel.app
+
+Sur le téléphone :
+- iPhone : ouvrez l'adresse dans Safari > bouton Partager > "Sur l'écran d'accueil".
+- Android : ouvrez l'adresse dans Chrome > menu ⋮ > "Installer l'application".
+
+Pour une mise à jour : remplacez les fichiers dans GitHub, Vercel republie tout seul.
