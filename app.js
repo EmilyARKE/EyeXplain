@@ -158,6 +158,7 @@ function rappels() {
       if (c && TODAY >= addMonths(c, -1)) out.push({ p, todo: true, title: `${p.prenom} : commande de lentilles`, text: `La prochaine commande est prévue en ${fmt(c)}. Pensez au forfait lentilles annuel de la mutuelle.` });
       if (TODAY.getMonth() === 11) out.push({ p, todo: false, title: `${p.prenom} : forfait lentilles ${TODAY.getFullYear() + 1}`, text: 'Le forfait annuel repart à zéro en janvier : pensez à l\'utiliser.' });
     }
+    if (p.equip === 'audition') out.push({ p, todo: false, title: `${p.prenom} : contrôle des appareils auditifs`, text: 'Tous les 3 mois chez l\'audioprothésiste : vérification, nettoyage et réglages. Prenez rendez-vous à l\'avance.', rdv: true });
     if (p.equip === 'audition' && d) {
       const next = addYears(d, 4);
       out.push({ p, todo: TODAY >= next, title: `${p.prenom} : appareils auditifs`, text: TODAY >= next ? 'Renouvellement pris en charge possible.' : `Renouvellement pris en charge possible en ${fmt(next)} (tous les 4 ans).` });
@@ -338,29 +339,35 @@ function lentilles() {
   <div class="foot"><button class="btn" data-go="carte">Trouver un opticien du réseau</button></div>`;
 }
 
+const GAMMES_AUD = [
+  [1200, 'Entrée de gamme', 'Bon confort dans le calme et en petit comité. Réduction du bruit simple, peu de réglages automatiques.'],
+  [1600, 'Milieu de gamme', 'Meilleure compréhension dans le bruit (restaurant, réunion, famille). L’appareil s’adapte tout seul à l’environnement.'],
+  [2000, 'Haut de gamme', 'Le son le plus naturel, même dans les situations les plus difficiles. Connexion au téléphone et à la télévision, réglages fins depuis une application.']
+];
 function audition() {
   const a = S.aud, n = a.oreilles, p = a.prix, f = Number(a.forfait) || 0;
   const secuU = a.jeune ? 840 : 240, plafond = a.jeune ? 1400 : 950;
   const secu = secuU * n, mut = Math.max(0, Math.min(f * n, p * n - secu)), reste = Math.max(0, p * n - secu - mut);
   return `${head('Vos appareils auditifs', 'Audition')}
   <div class="card"><h2>Votre situation</h2>
-    <label class="check"><input type="checkbox" data-check="aud.jeune" ${a.jeune ? 'checked' : ''}> Moins de 20 ans, ou déficience visuelle</label>
+    <label class="check"><input type="checkbox" data-check="aud.jeune" ${a.jeune ? 'checked' : ''}> Moins de 20 ans, ou personne aveugle (cécité)</label>
+    <p class="mute small">Dans ces deux cas, la Sécurité sociale rembourse beaucoup plus (840 € au lieu de 240 € par oreille). Un enfant a besoin de bien entendre pour apprendre à parler et suivre à l’école ; une personne aveugle s’appuie sur son audition pour se repérer et rester autonome.</p>
     <div class="grid2"><button class="chip sq" data-set="aud.oreilles" data-val="1" data-num="1" ${pr(n === 1)}>Une oreille</button><button class="chip sq" data-set="aud.oreilles" data-val="2" data-num="1" ${pr(n === 2)}>Deux oreilles</button></div>
-    <strong class="small">Prix visé par appareil (hors 100 % Santé)</strong>
-    <div class="chips">${[1200, 1600, 2000].map((v) => `<button class="chip" data-set="aud.prix" data-val="${v}" data-num="1" ${pr(p === v)}>${eur(v)}</button>`).join('')}</div>
     <label class="f">Forfait audition de votre mutuelle, par appareil (€)<input type="number" inputmode="numeric" min="0" data-k="aud.forfait" value="${esc(a.forfait)}"></label></div>
   <div class="card accent"><div class="row"><div><span class="tag acc">Le moins cher</span><h2 style="margin-top:6px">100 % Santé (classe 1)</h2></div><div class="big acc-t">0 €</div></div>
-    <p class="mute">Prix plafonné à ${eur(plafond)} par oreille, entièrement pris en charge par la Sécu et la mutuelle.</p></div>
-  <div class="card"><h2>Prix libre (classe 2)</h2>
+    <p class="mute">Prix plafonné à ${eur(plafond)} par oreille, entièrement pris en charge par la Sécu et la mutuelle. Des appareils performants au quotidien : conversation, télévision, téléphone.</p></div>
+  <div class="card"><h2>Prix libre (classe 2) : choisissez une gamme</h2><p class="mute small">Prix moyens par appareil. Plus la gamme monte, plus l’appareil vous aide à comprendre dans les situations difficiles.</p>
+    ${GAMMES_AUD.map(([v, t, d]) => `<button class="gamme${p === v ? ' on' : ''}" data-set="aud.prix" data-val="${v}" data-num="1" ${pr(p === v)}><span class="row"><strong>${t}</strong><strong>≈ ${eur(v)}</strong></span><span class="mute small">${d}</span></button>`).join('')}
+    <h2 style="margin-top:14px">Votre estimation (${n === 1 ? 'une oreille' : 'deux oreilles'})</h2>
     <div class="row"><span>Prix des appareils</span><strong>${eur(p * n)}</strong></div>
     <div class="row ok-t"><span>Sécurité sociale (${eur(secuU)} par oreille)</span><strong>− ${eur(secu)}</strong></div>
     <div class="row ok-t"><span>Mutuelle</span><strong>− ${eur(mut)}</strong></div>
     <div class="row"><strong>Reste à charge</strong><span class="big">${eur(reste)}</span></div>
-    <p class="mute small">${a.jeune ? 'Avant 20 ans, la base de remboursement est de 1 400 € par oreille, remboursée à 60 %.' : 'La Sécu rembourse 60 % d\'une base de 400 € par oreille, soit 240 €, quelle que soit la classe.'}</p></div>
+    <p class="mute small">${a.jeune ? 'Avant 20 ans ou en cas de cécité, la base de remboursement est de 1 400 € par oreille, remboursée à 60 %.' : 'La Sécu rembourse 60 % d\'une base de 400 € par oreille, soit 240 €, quelle que soit la classe.'}</p></div>
   <div class="card"><h2>Les différentes formes</h2><div class="li"><strong>Contour d'oreille</strong><span class="mute">Derrière l'oreille, robuste et facile à manipuler.</span></div><div class="li"><strong>Contour à écouteur déporté</strong><span class="mute">Plus discret, le modèle le plus courant.</span></div><div class="li"><strong>Intra-auriculaire</strong><span class="mute">Sur mesure, presque invisible, plus délicat à manipuler.</span></div></div>
   <div class="card"><h2>Piles ou rechargeable ?</h2><div class="li"><strong>À piles</strong><span class="mute">Pas de chargeur, mais un budget piles d'environ 70 € par an.</span></div><div class="li"><strong>Rechargeable</strong><span class="mute">Sur son chargeur la nuit, plus de piles à manipuler.</span></div></div>
-  <div class="card"><h2>Les gammes</h2><div class="li"><strong>Classe 1 (100 % Santé)</strong><span class="mute">Performants au quotidien : conversation, télévision, téléphone.</span></div><div class="li"><strong>Classe 2, milieu de gamme</strong><span class="mute">Meilleure compréhension dans le bruit, réglages automatiques.</span></div><div class="li"><strong>Classe 2, haut de gamme</strong><span class="mute">Son le plus naturel, connexion au téléphone et à la télévision.</span></div></div>
-  <div class="card"><h2>Bien entretenir ses appareils</h2>${['Nettoyez-les chaque jour avec un chiffon doux et sec, jamais à l\'eau.', 'Retirez-les pour la douche, la piscine et le sèche-cheveux.', 'À piles : ouvrez le tiroir de la pile la nuit.', 'Rangez-les à l\'abri de la chaleur, de l\'humidité et des animaux.', 'Changez les filtres et embouts encrassés.', 'Passez régulièrement chez votre audioprothésiste.'].map((t) => `<div class="li">✓ ${t}</div>`).join('')}</div>
+  <div class="card"><h2>Bien entretenir ses appareils</h2>${['Nettoyez-les chaque jour avec un chiffon doux et sec, jamais à l\'eau.', 'Retirez-les pour la douche, la piscine et le sèche-cheveux.', 'À piles : ouvrez le tiroir de la pile la nuit.', 'Rangez-les à l\'abri de la chaleur, de l\'humidité et des animaux.', 'Changez les filtres et embouts encrassés.', ].map((t) => `<div class="li">✓ ${t}</div>`).join('')}
+    <div class="note n-ok"><strong>Tous les 3 mois : rendez-vous chez votre audioprothésiste.</strong> Il vérifie, nettoie et règle vos appareils. Pensez à prendre rendez-vous à l’avance.</div></div>
   <div class="note n-soft">Les appareils doivent être prescrits par un médecin. Le devis comprend toujours une offre 100 % Santé. Prise en charge tous les 4 ans par oreille.</div>
   <span class="tag">Prix moyens constatés</span>`;
 }
