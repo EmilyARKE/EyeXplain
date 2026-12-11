@@ -168,24 +168,30 @@ function rappels() {
 }
 
 /* ---------- Écrans ---------- */
+const ICO = {"ordo": "<path d=\"M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>", "lun": "<circle cx=\"6.5\" cy=\"14\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"14\" r=\"3.5\"/><path d=\"M10 14c1.3-1 2.7-1 4 0M3 14l1.5-6M21 14l-1.5-6\"/>", "len": "<path d=\"M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z\"/>", "aud": "<path d=\"M7 9a5 5 0 0 1 10 0c0 3-2 4-3 5.5S13 18 11 19a2.5 2.5 0 0 1-3.5-1.5\"/><path d=\"M10 9.5a2 2 0 0 1 4 0\"/>", "mag": "<path d=\"M4 10h16l-1.5-5h-13zM5 10v10h14V10M10 20v-5h4v5\"/>", "urg": "<path d=\"M12 4 2.5 20h19z\"/><path d=\"M12 10v4M12 17v.5\"/>"};
+const ico = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+const tile = (go, k, color, label) => `<button class="tile t-${color}" data-go="${go}"><span class="tile-ico">${ico(k)}</span><span class="tile-txt">${label}</span></button>`;
 function home() {
-  const t = S.tab;
-  const hero = {
-    lunettes: ['Vos lunettes, combien vont-elles vraiment vous coûter ?', 'Ordonnance, mutuelle, réseau de soins, 100 % Santé : nous faisons le calcul pour vous, avant votre passage chez l\'opticien.', S.sim.done ? 'result' : 'sim1', S.sim.done ? 'Revoir mon résultat' : 'Commencer'],
-    lentilles: ['Vos lentilles, combien vont-elles vous coûter ?', 'Type de lentilles, entretien, remboursement Sécu et mutuelle : nous vous expliquons tout simplement.', 'lentilles', 'Commencer'],
-    audition: ['Vos appareils auditifs, combien vont-ils vous coûter ?', '100 % Santé, Sécu, mutuelle, piles ou rechargeable : nous vous aidons à y voir clair.', 'audition', 'Commencer']
-  }[t];
   const todo = rappels().filter((r) => r.todo);
   return `<div class="top"><div class="brand"><img src="logo.svg" alt="" width="32" height="32" style="border-radius:8px">${APP}</div><button class="icon" data-go="access" aria-label="Affichage et lisibilité" style="font-weight:700">Aa</button></div>
-  <div class="seg" role="group" aria-label="Type d'équipement">${['lunettes', 'lentilles', 'audition'].map((k) => `<button data-tab="${k}" ${pr(t === k)}>${{ lunettes: 'Lunettes', lentilles: 'Lentilles', audition: 'Audition' }[k]}</button>`).join('')}</div>
-  <div class="hero"><span class="tag light">Simple, rapide, sans jargon</span><h1>${hero[0]}</h1><p>${hero[1]}</p><button class="btn light" data-go="${hero[2]}">${hero[3]}</button></div>
-  ${todo.length ? `<button class="card clickable" data-nav="rappels"><span class="tag warn">${todo.length} rappel${todo.length > 1 ? 's' : ''}</span><strong>${esc(todo[0].title)}</strong><span class="mute">${esc(todo[0].text)}</span></button>` : `<button class="card clickable" data-nav="famille"><strong>Ajoutez votre famille</strong><span class="mute">Recevez des rappels pour les ordonnances, renouvellements et rendez-vous de chacun.</span></button>`}
-  <div class="grid2">
-    <button class="card clickable" data-go="quiz"><strong>Vrai ou faux ?</strong><span class="mute">${{ lunettes: 'Testez-vous sur les lunettes', lentilles: 'Testez-vous sur les lentilles', audition: 'Testez-vous sur l’audition' }[t]}</span></button>
-    <button class="card clickable" data-go="sante"><strong>Magasin ou ophtalmo ?</strong><span class="mute">Où contrôler ma vue</span></button>
-  </div>
-  <button class="card clickable urg" data-go="urgences"><strong>Urgent ou pas ?</strong><span class="mute">Un symptôme à l'œil ? Savoir s'il faut aller aux urgences ou prendre rendez-vous.</span></button>
-  <div class="note n-beige">Vos réponses restent sur ce téléphone. Elles ne sont ni envoyées ni enregistrées sur un serveur.</div>`;
+  <h1 style="margin:6px 0 4px">Bonjour, que voulez-vous faire ?</h1><p class="mute" style="margin:0 0 14px">Touchez un bouton, on vous guide pas à pas.</p>
+  ${todo.length ? `<button class="card clickable" data-nav="rappels"><span class="tag warn">${todo.length} rappel${todo.length > 1 ? 's' : ''}</span><strong>${esc(todo[0].title)}</strong></button>` : ''}
+  <div class="tiles">
+    ${tile('lire', 'ordo', 'teal', 'Lire mon ordonnance')}
+    ${tile(S.sim.done ? 'result' : 'sim1', 'lun', 'blue', 'Combien vont coûter mes lunettes ?')}
+    ${tile('lentilles', 'len', 'purple', 'Mes lentilles')}
+    ${tile('audition', 'aud', 'pink', 'Mes appareils auditifs')}
+    ${tile('sante', 'mag', 'amber', 'Magasin ou ophtalmo ?')}
+    ${tile('urgences', 'urg', 'coral', 'Urgent ou pas ?')}
+  </div>`;
+}
+function lire() {
+  return `${head('Lire mon ordonnance', 'Accueil')}<p class="mute">Quelle ordonnance voulez-vous comprendre ?</p>
+  <div class="tiles">
+    ${tile('vue', 'lun', 'blue', 'Lunettes')}
+    ${tile('ordolen', 'len', 'purple', 'Lentilles')}
+    ${tile('ordoaud', 'aud', 'pink', 'Appareils auditifs')}
+  </div>`;
 }
 
 function sim1() {
@@ -501,9 +507,9 @@ function donnees() {
   <div class="card"><h2>Effacer toutes mes données</h2><p class="mute small">Votre famille, vos rappels et vos réponses seront supprimés de ce téléphone. C’est définitif. L’application repartira de zéro, comme au premier lancement.</p>
   ${S.wipeAsk ? '<div class="note n-red">Vous êtes sûr(e) ? Tout sera effacé.</div><button class="btn" style="background:#B3261E;color:#fff" data-act="wipe">Oui, tout effacer</button><button class="btn ghost" data-act="wipecancel">Annuler</button>' : '<button class="btn ghost" data-act="wipeask">Effacer toutes mes données</button>'}</div>`;
 }
-const VIEWS = { welcome, donnees, home, sim1, sim2, sim3, result, sante, lentilles, audition, famille, person, rappels: rappelsView, carte, infos, quiz, access };
-const NAV = [['home', 'Accueil', '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'], ['famille', 'Famille', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.5 0 4.5 1.5 5.5 4.5"/>'], ['rappels', 'Rappels', '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>'], ['infos', 'Infos', '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>']];
-const ROOT_OF = { donnees: 'infos', home: 'home', famille: 'famille', rappels: 'rappels', infos: 'infos' };
+const VIEWS = { welcome, donnees, lire, home, sim1, sim2, sim3, result, sante, lentilles, audition, famille, person, rappels: rappelsView, carte, infos, quiz, access };
+const NAV = [['home', 'Accueil', '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'], ['famille', 'Famille', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.5 0 4.5 1.5 5.5 4.5"/>'], ['rappels', 'Rappels', '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>'], ['quiz', 'Quiz', '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17v.5"/>'], ['infos', 'Infos', '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>']];
+const ROOT_OF = { donnees: 'infos', lire: 'home', quiz: 'quiz', home: 'home', famille: 'famille', rappels: 'rappels', infos: 'infos' };
 
 const app = document.getElementById('app'), nav = document.getElementById('nav');
 function render() {

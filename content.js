@@ -128,6 +128,29 @@ window.INFOS = {
       { t: 'note', kind: 'soft', text: 'Des lunettes classiques ne protègent pas des chocs ou des projections.' }
     ]
   },
+  ordolen: {
+    title: 'Lire son ordonnance de lentilles',
+    blocks: [
+      { t: 'card', lines: ['OD = œil droit, OG = œil gauche. Une ordonnance de lentilles contient plus d\'informations qu\'une ordonnance de lunettes : la lentille doit épouser la forme de votre œil.'] },
+      { t: 'card', title: 'Puissance', lines: ['La correction, en dioptries, comme pour les lunettes : par exemple −2,75.', 'Elle peut être différente de celle de vos lunettes, car la lentille est posée directement sur l\'œil.'] },
+      { t: 'card', title: 'Rayon de courbure (RC ou BC)', lines: ['La courbure de la lentille, en millimètres : par exemple 8,6. Elle est choisie pour s\'adapter à la forme de votre œil.'] },
+      { t: 'card', title: 'Diamètre (Ø ou DIA)', lines: ['La taille de la lentille, en millimètres : par exemple 14,2.'] },
+      { t: 'card', title: 'Si vous êtes astigmate ou presbyte', lines: ['Astigmatisme : lentilles « toriques », avec un cylindre et un axe, comme sur l\'ordonnance de lunettes.', 'Presbytie : lentilles « multifocales », avec une addition.'] },
+      { t: 'card', title: 'Le modèle', lines: ['Le nom de la lentille, son rythme de renouvellement (journalière, mensuelle…) et parfois le produit d\'entretien conseillé.'] },
+      { t: 'note', kind: 'soft', text: 'Validité : 1 an avant 16 ans, 3 ans à partir de 16 ans, sauf mention contraire de l\'ophtalmologue.' },
+      { t: 'link', go: 'lentilles', text: 'Mes lentilles : types, entretien et prix' }
+    ]
+  },
+  ordoaud: {
+    title: 'Lire son ordonnance d\'appareils auditifs',
+    blocks: [
+      { t: 'card', lines: ['Les appareils auditifs doivent être prescrits par un médecin, le plus souvent un ORL, après un examen de l\'audition. L\'ordonnance indique quelle oreille, ou les deux, doit être appareillée.'] },
+      { t: 'card', title: 'L\'audiogramme', lines: ['C\'est le graphique de votre audition. De gauche à droite : des sons graves aux sons aigus. De haut en bas : des sons faibles aux sons forts.', 'Plus la courbe descend, plus il faut un son fort pour l\'entendre : la perte est plus importante.', 'En général, l\'oreille droite est notée en rouge (des ronds), l\'oreille gauche en bleu (des croix).'] },
+      { t: 'card', title: 'Le niveau de perte', lines: ['Légère : de 21 à 40 dB. On fait répéter, surtout dans le bruit.', 'Moyenne : de 41 à 70 dB. On entend mal une conversation normale.', 'Sévère : de 71 à 90 dB. On n\'entend que les sons forts.', 'Profonde : plus de 90 dB.'] },
+      { t: 'note', kind: 'soft', text: 'Votre audioprothésiste vous explique votre audiogramme et vous fait essayer des appareils avant tout achat.' },
+      { t: 'link', go: 'audition', text: 'Mes appareils auditifs : gammes et prix' }
+    ]
+  },
   lexique: {
     title: 'Le petit lexique',
     blocks: [{ t: 'lexique', items: [
@@ -168,6 +191,6 @@ window.QUIZ = {
     ['Le prix des appareils auditifs 100 % Santé est plafonné.', true, 'Leur prix ne peut pas dépasser un plafond fixé : 950 € par oreille pour un adulte.'],
     ['Je peux faire renouveler mes appareils auditifs avec une prise en charge tous les 2 ans.', false, 'Le renouvellement pris en charge est possible tous les 4 ans.'],
     ['Avec des appareils rechargeables, je n\'ai plus de piles à acheter.', true, 'Les piles coûtent environ 70 € par an : le rechargeable évite cette dépense.'],
-    ['Avant 20 ans, la Sécurité sociale rembourse davantage les appareils auditifs.', true, 'La prise en charge est plus élevée avant 20 ans, et aussi pour les personnes malvoyantes.']
+    ['Avant 20 ans, la Sécurité sociale rembourse davantage les appareils auditifs.', true, 'La prise en charge est plus élevée avant 20 ans, et aussi pour les personnes aveugles (cécité).']
   ]
 };
