@@ -108,6 +108,15 @@ nav.bottom button{position:relative;flex:1;max-width:120px;min-height:52px;borde
 nav.bottom button[aria-current=page]{color:var(--acc);font-weight:600}
 .badge{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:#B3261E;color:#fff;font-size:11px;font-style:normal;display:grid;place-items:center;padding:0 4px}
 .card.urg{background:var(--red);color:var(--red-ink)}.card.urg .mute{color:inherit;opacity:.85}
+.gamme{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--field);border-radius:14px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}.gamme .row{display:flex;justify-content:space-between;gap:8px}.gamme.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 16px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:118px;padding:16px 14px;border:0;border-radius:20px;text-align:left;font:inherit;cursor:pointer;background:var(--tb);color:var(--ti)}
+.tile:active{transform:scale(.98)}.tile:focus-visible{outline:3px solid var(--ti);outline-offset:2px}
+.tile-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ti)}
+.tile-txt{font-size:16px;font-weight:700;line-height:1.25}
+.t-teal{--tb:#DDF2EA;--ti:#0B5A45}.t-blue{--tb:#E3EEFA;--ti:#16508C}.t-purple{--tb:#ECEAFD;--ti:#463DA0}.t-pink{--tb:#FAE6EE;--ti:#86304C}.t-amber{--tb:#FBEBD2;--ti:#74450A}.t-coral{--tb:#FBE6DE;--ti:#8C3519}
+@supports (color: light-dark(#000,#fff)){.t-teal{--tb:light-dark(#DDF2EA,#123A2F);--ti:light-dark(#0B5A45,#8FE0C2)}.t-blue{--tb:light-dark(#E3EEFA,#132C47);--ti:light-dark(#16508C,#9CC5F0)}.t-purple{--tb:light-dark(#ECEAFD,#272350);--ti:light-dark(#463DA0,#C0BAF5)}.t-pink{--tb:light-dark(#FAE6EE,#3E1828);--ti:light-dark(#86304C,#F0A9C3)}.t-amber{--tb:light-dark(#FBEBD2,#3A2A12);--ti:light-dark(#74450A,#F2C77E)}.t-coral{--tb:light-dark(#FBE6DE,#3F1F13);--ti:light-dark(#8C3519,#F3AB8E)}}
+.a-contrast .tile{border:2px solid var(--ti)}
 .scanbtn{cursor:pointer}.scanbtn.busy{opacity:.6;cursor:progress}
 .scanbox{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--acc);border-radius:16px;padding:12px 14px;color:var(--acc);font-weight:600;font-size:15px}
 html.a-big body{font-size:19px}html.a-big h1{font-size:30px}html.a-big .card span,html.a-big .mute,html.a-big .note{font-size:17px}html.a-big .small{font-size:15px}
