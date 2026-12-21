@@ -1,32 +1,54 @@
 // Contenu des pages d'information (texte simple, aucun HTML venant de l'extérieur).
 window.INFOS = {
   urgences: {
-    title: 'Urgent ou pas ?',
-    intro: 'Les troubles de la vision les plus connus, leurs signes, et quand consulter.',
+    title: 'Quand consulter ?',
+    intro: 'Les signes qui doivent vous faire consulter, et en combien de temps.',
     blocks: [
       { t: 'legend' },
-      { t: 'urg', kind: 'red', title: 'Urgences tout de suite', items: [
-        ['Décollement ou déchirure de rétine', 'La rétine se décolle ou se déchire, plus fréquent chez les myopes ou après un choc.', 'flashs lumineux, apparition soudaine de mouches, voile devant l\'œil.'],
-        ['Crise de glaucome aigu', 'La pression dans l\'œil monte brutalement.', 'œil rouge très douloureux, vision floue avec halos, mal de tête, nausées.'],
-        ['Perte brutale de la vue', '', 'vue qui baisse ou disparaît d\'un coup, vision double soudaine.'],
-        ['Choc ou produit chimique dans l\'œil', '', 'rincer abondamment à l\'eau, puis urgences.']
+      { t: 'sym', kind: 'red', title: 'Urgences tout de suite', items: [
+        ['Des éclairs lumineux, des « mouches » qui apparaissent d\'un coup, un voile devant l\'œil'],
+        ['Un œil rouge très douloureux, une vue floue avec des halos, mal de tête, nausées'],
+        ['La vue qui baisse ou disparaît d\'un coup, une vision double soudaine'],
+        ['Un choc ou un produit chimique dans l\'œil', 'Rincez abondamment à l\'eau, puis allez aux urgences.']
       ], foot: 'Appelez le 15 ou le 112, ou allez aux urgences ophtalmologiques.' },
-      { t: 'urg', kind: 'warn', title: 'Consulter rapidement', items: [
-        ['DMLA', 'Le centre de la rétine (macula) s\'abîme, surtout après 50 ans.', 'lignes droites déformées, baisse de la vue, taches noires.'],
-        ['Rétinopathie diabétique', 'Le diabète abîme les petits vaisseaux de la rétine.', 'baisse de la vision et du champ visuel, taches noires, vision trouble.'],
-        ['Œil rouge et douloureux avec des lentilles', '', 'douleur, gêne à la lumière, vue floue. Retirez vos lentilles et consultez le jour même.']
+      { t: 'sym', kind: 'warn', title: 'Consulter rapidement', items: [
+        ['Les lignes droites paraissent tordues, une tache sombre au centre de la vue'],
+        ['Un œil rouge, douloureux ou gêné par la lumière quand on porte des lentilles', 'Retirez vos lentilles et consultez le jour même.'],
+        ['Une baisse de la vue quand on est diabétique']
       ], foot: 'Appelez votre ophtalmologue et précisez que c\'est urgent.' },
-      { t: 'urg', kind: 'ok', title: 'Rendez-vous classique', items: [
-        ['Glaucome chronique', 'Le nerf optique s\'abîme lentement, souvent à cause d\'une pression trop forte dans l\'œil.', 'le champ visuel se réduit peu à peu, sans douleur.'],
-        ['Kératocône', 'La cornée se déforme en pointe, souvent dès l\'adolescence.', 'baisse de la vision, images déformées, vision double en cachant un œil.'],
-        ['Cataracte', 'Le cristallin devient opaque avec l\'âge.', 'vue qui baisse et se voile, vision double en cachant un œil.'],
-        ['Myodésopsies (corps flottants)', 'De petites opacités flottent dans le gel de l\'œil. Sans gravité.', '« mouches volantes » qui suivent le regard. Si elles apparaissent d\'un coup avec des flashs : urgences.'],
-        ['Conjonctivite', 'Inflammation de la conjonctive, virale, bactérienne ou allergique.', 'œil rouge et irrité, brûlures. Médecin généraliste ou pharmacien.'],
-        ['Chalazion', 'Une glande de la paupière s\'enflamme et forme un petit kyste.', 'boule sous la paupière.'],
-        ['Ptérygion', 'Une petite peau triangulaire pousse depuis le coin de l\'œil vers la cornée.', 'gêne visuelle quand il avance.']
+      { t: 'sym', kind: 'ok', title: 'Rendez-vous classique', items: [
+        ['La vue qui baisse doucement, comme un voile qui s\'installe'],
+        ['Des « mouches volantes » présentes depuis longtemps, qui ne changent pas'],
+        ['Des images déformées ou doubles chez un adolescent ou un jeune adulte'],
+        ['Une petite boule sous la paupière'],
+        ['Une petite peau qui avance depuis le coin de l\'œil'],
+        ['Un œil rouge qui gratte, pique ou colle, sans douleur forte ni baisse de vue', 'Médecin généraliste ou pharmacien.']
       ], foot: 'Prenez rendez-vous chez l\'ophtalmologue, sauf mention contraire.' },
+      { t: 'note', kind: 'soft', text: 'Aucun signe ne prévient d\'un glaucome chronique : à partir de 40 ans, ou s\'il y a des cas dans votre famille, faites contrôler la pression de vos yeux régulièrement.' },
       { t: 'small', text: 'Ces repères aident à s\'orienter, ils ne remplacent pas un avis médical. En cas de doute, consultez.' },
-      { t: 'link', go: 'vue', text: 'Lire son ordonnance : myopie, astigmatisme…' }
+      { t: 'link', go: 'patho', text: 'Santé des yeux : les maladies fréquentes expliquées' }
+    ]
+  },
+  patho: {
+    title: 'Santé des yeux',
+    intro: 'Les maladies des yeux les plus fréquentes, expliquées simplement.',
+    blocks: [
+      { t: 'h2', text: 'Avec l\'âge' },
+      { t: 'card', title: 'Cataracte', lines: ['Le cristallin, la lentille naturelle de l\'œil, devient opaque avec l\'âge.', 'Signes : la vue baisse et se voile peu à peu, les couleurs ternissent, on est ébloui. Parfois une vision double en cachant un œil.', 'Elle se soigne par une opération courante, qui remplace le cristallin par un implant.'], link: ['chirurgie', 'La chirurgie des yeux'] },
+      { t: 'card', title: 'DMLA (dégénérescence maculaire liée à l\'âge)', lines: ['Le centre de la rétine, la macula, s\'abîme. Elle touche surtout après 50 ans.', 'Signes : les lignes droites paraissent tordues, la vue baisse, une tache sombre apparaît au centre.', 'Si les lignes se déforment d\'un coup : consultez rapidement.'] },
+      { t: 'card', title: 'Glaucome chronique', lines: ['Le nerf optique s\'abîme lentement, souvent à cause d\'une pression trop forte dans l\'œil.', 'Signes : aucun au début. Le champ de vision se réduit peu à peu, sans douleur.', 'D\'où l\'intérêt d\'un contrôle régulier à partir de 40 ans, surtout s\'il y a des cas dans la famille.'] },
+      { t: 'h2', text: 'Liées à une autre maladie ou à la forme de l\'œil' },
+      { t: 'card', title: 'Rétinopathie diabétique', lines: ['Le diabète abîme les petits vaisseaux de la rétine.', 'Signes : vision trouble, taches noires, baisse de la vue et du champ de vision.', 'Un fond d\'œil régulier est recommandé quand on est diabétique.'] },
+      { t: 'card', title: 'Kératocône', lines: ['La cornée s\'amincit et se déforme en pointe, souvent dès l\'adolescence.', 'Signes : baisse de la vue, images déformées, vision double en cachant un œil.', 'Des lentilles spéciales permettent souvent de bien voir. La Sécurité sociale peut alors les rembourser.'] },
+      { t: 'card', title: 'Décollement de rétine', lines: ['La rétine se déchire ou se décolle du fond de l\'œil. C\'est plus fréquent chez les myopes ou après un choc.', 'Signes : éclairs lumineux, « mouches » qui apparaissent d\'un coup, voile devant l\'œil.', 'C\'est une urgence : consultez tout de suite.'] },
+      { t: 'card', title: 'Crise de glaucome aigu', lines: ['La pression dans l\'œil monte brutalement.', 'Signes : œil rouge très douloureux, vue floue avec des halos, mal de tête, nausées.', 'C\'est une urgence : consultez tout de suite.'] },
+      { t: 'h2', text: 'Fréquentes et le plus souvent bénignes' },
+      { t: 'card', title: 'Conjonctivite', lines: ['Inflammation de la conjonctive, la fine peau qui recouvre le blanc de l\'œil. Elle peut être virale, bactérienne ou allergique.', 'Signes : œil rouge et irrité, brûlures, yeux qui collent.', 'Médecin généraliste ou pharmacien. Si l\'œil est très douloureux ou si la vue baisse : ophtalmologue.'] },
+      { t: 'card', title: 'Chalazion', lines: ['Une petite glande de la paupière se bouche, s\'enflamme et forme un petit kyste.', 'Signes : une boule sous la paupière, parfois rouge et sensible.'] },
+      { t: 'card', title: 'Ptérygion', lines: ['Une petite peau triangulaire pousse depuis le coin de l\'œil vers la cornée, souvent favorisée par le soleil.', 'Signes : gêne, œil rouge, puis gêne visuelle s\'il avance sur la cornée.'] },
+      { t: 'card', title: 'Corps flottants (myodésopsies)', lines: ['De petites opacités flottent dans le gel de l\'œil. Sans gravité.', 'Signes : des « mouches volantes » qui suivent le regard, plus visibles sur un fond clair.', 'Si elles apparaissent d\'un coup, avec des éclairs : urgences.'] },
+      { t: 'small', text: 'Ces informations aident à comprendre, elles ne remplacent pas un avis médical.' },
+      { t: 'link', go: 'urgences', text: 'Quand consulter ? Les signes à surveiller' }
     ]
   },
   vue: {

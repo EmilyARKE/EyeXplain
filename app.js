@@ -168,7 +168,9 @@ function rappels() {
 }
 
 /* ---------- Écrans ---------- */
-const ICO = {"ordo": "<path d=\"M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>", "lun": "<circle cx=\"6.5\" cy=\"14\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"14\" r=\"3.5\"/><path d=\"M10 14c1.3-1 2.7-1 4 0M3 14l1.5-6M21 14l-1.5-6\"/>", "len": "<path d=\"M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z\"/>", "aud": "<path d=\"M7 9a5 5 0 0 1 10 0c0 3-2 4-3 5.5S13 18 11 19a2.5 2.5 0 0 1-3.5-1.5\"/><path d=\"M10 9.5a2 2 0 0 1 4 0\"/>", "mag": "<path d=\"M4 10h16l-1.5-5h-13zM5 10v10h14V10M10 20v-5h4v5\"/>", "urg": "<path d=\"M12 4 2.5 20h19z\"/><path d=\"M12 10v4M12 17v.5\"/>"};
+// Styles des boutons de l'accueil, ajoutés par le script : ils s'affichent même si une ancienne page index.html est restée en mémoire.
+if (!document.getElementById('tiles-css')) { const st = document.createElement('style'); st.id = 'tiles-css'; st.textContent = '.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 16px} .tile{-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:118px;padding:16px 14px;border:0;border-radius:20px;text-align:left;font:inherit;cursor:pointer;background:var(--tb);color:var(--ti)} .tile:active{transform:scale(.98)}.tile:focus-visible{outline:3px solid var(--ti);outline-offset:2px} .tile-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ti)} .tile-txt{font-size:16px;font-weight:700;line-height:1.25} .t-teal{--tb:#DDF2EA;--ti:#0B5A45}.t-blue{--tb:#E3EEFA;--ti:#16508C}.t-purple{--tb:#ECEAFD;--ti:#463DA0}.t-pink{--tb:#FAE6EE;--ti:#86304C}.t-amber{--tb:#FBEBD2;--ti:#74450A}.t-coral{--tb:#FBE6DE;--ti:#8C3519} @supports (color: light-dark(#000,#fff)){.t-teal{--tb:light-dark(#DDF2EA,#123A2F);--ti:light-dark(#0B5A45,#8FE0C2)}.t-blue{--tb:light-dark(#E3EEFA,#132C47);--ti:light-dark(#16508C,#9CC5F0)}.t-purple{--tb:light-dark(#ECEAFD,#272350);--ti:light-dark(#463DA0,#C0BAF5)}.t-pink{--tb:light-dark(#FAE6EE,#3E1828);--ti:light-dark(#86304C,#F0A9C3)}.t-amber{--tb:light-dark(#FBEBD2,#3A2A12);--ti:light-dark(#74450A,#F2C77E)}.t-coral{--tb:light-dark(#FBE6DE,#3F1F13);--ti:light-dark(#8C3519,#F3AB8E)}} .tile-wide{flex-direction:row;align-items:center;width:100%;min-height:0;margin:0 0 16px}.tile-sub{font-size:14px;font-weight:500;opacity:.9}.t-green{--tb:#E4F2D9;--ti:#2F5D0E}@supports (color: light-dark(#000,#fff)){.t-green{--tb:light-dark(#E4F2D9,#1E3311);--ti:light-dark(#2F5D0E,#B5DD8C)}} .a-contrast .tile{border:2px solid var(--ti)} '; document.head.appendChild(st); }
+const ICO = {"ordo": "<path d=\"M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>", "lun": "<circle cx=\"6.5\" cy=\"14\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"14\" r=\"3.5\"/><path d=\"M10 14c1.3-1 2.7-1 4 0M3 14l1.5-6M21 14l-1.5-6\"/>", "len": "<path d=\"M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z\"/>", "aud": "<path d=\"M7 9a5 5 0 0 1 10 0c0 3-2 4-3 5.5S13 18 11 19a2.5 2.5 0 0 1-3.5-1.5\"/><path d=\"M10 9.5a2 2 0 0 1 4 0\"/>", "mag": "<path d=\"M4 10h16l-1.5-5h-13zM5 10v10h14V10M10 20v-5h4v5\"/>", "oeil": "<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "urg": "<path d=\"M12 4 2.5 20h19z\"/><path d=\"M12 10v4M12 17v.5\"/>"};
 const ico = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const tile = (go, k, color, label) => `<button class="tile t-${color}" data-go="${go}"><span class="tile-ico">${ico(k)}</span><span class="tile-txt">${label}</span></button>`;
 function home() {
@@ -182,8 +184,9 @@ function home() {
     ${tile('lentilles', 'len', 'purple', 'Mes lentilles')}
     ${tile('audition', 'aud', 'pink', 'Mes appareils auditifs')}
     ${tile('sante', 'mag', 'amber', 'Magasin ou ophtalmo ?')}
-    ${tile('urgences', 'urg', 'coral', 'Urgent ou pas ?')}
-  </div>`;
+    ${tile('patho', 'oeil', 'green', 'Santé des yeux')}
+  </div>
+  <button class="tile tile-wide t-coral" data-go="urgences"><span class="tile-ico">${ico('urg')}</span><span><span class="tile-txt">Quand consulter ?</span><br><span class="tile-sub">Les signes qui doivent vous faire consulter</span></span></button>`;
 }
 function lire() {
   return `${head('Lire mon ordonnance', 'Accueil')}<p class="mute">Quelle ordonnance voulez-vous comprendre ?</p>
@@ -240,9 +243,9 @@ function santeBlock() {
   <div class="note n-red"><strong>Urgence :</strong> baisse brutale de la vue, douleur à l'œil ou éclairs lumineux ? Consultez un ophtalmologue ou les urgences sans attendre (15 ou 112).</div>
   <p class="mute small">Ceci est une orientation, pas un diagnostic. Vos réponses restent sur votre téléphone.</p>`;
 }
-const sim3 = () => `${prog(3)}<h1>Magasin ou ophtalmo ?</h1><p class="mute">Cochez ce qui vous concerne.</p>${santeBlock()}${link('urgences', 'Urgent ou pas ? Les symptômes à surveiller')}<div class="foot"><button class="btn" data-act="finish">Voir mon résultat</button></div>`;
+const sim3 = () => `${prog(3)}<h1>Magasin ou ophtalmo ?</h1><p class="mute">Cochez ce qui vous concerne.</p>${santeBlock()}${link('urgences', 'Quand consulter ? Les signes à surveiller')}<div class="foot"><button class="btn" data-act="finish">Voir mon résultat</button></div>`;
 const sante = () => { const any = S.sim.pathos.length; const none = !any && !S.sim.aucune; return `${head('Magasin ou ophtalmo ?')}<p class="mute">Cochez ce qui vous concerne. Nous vous indiquons où faire contrôler votre vue.</p>${santeBlock()}
-  ${none ? '' : `<div class="status ${any ? (ordoRecente() ? 'n-soft' : 'n-warn') : 'n-ok'}" id="verdict"><div><b>${any ? (ordoRecente() ? PATHO_RECENT.title : 'Direction l\'ophtalmologue') : 'Un contrôle en magasin est possible'}</b><span>${any ? (ordoRecente() ? PATHO_RECENT.text : 'Avec ce que vous avez coché, l\'opticien vous renverrait de toute façon vers l\'ophtalmologue. ' + PATHO_NOTE) : 'Dès 16 ans et tant que votre ordonnance est valable, votre opticien peut recontrôler votre vue.'}</span></div></div>`}${link('urgences', 'Urgent ou pas ? Les symptômes à surveiller')}`; };
+  ${none ? '' : `<div class="status ${any ? (ordoRecente() ? 'n-soft' : 'n-warn') : 'n-ok'}" id="verdict"><div><b>${any ? (ordoRecente() ? PATHO_RECENT.title : 'Direction l\'ophtalmologue') : 'Un contrôle en magasin est possible'}</b><span>${any ? (ordoRecente() ? PATHO_RECENT.text : 'Avec ce que vous avez coché, l\'opticien vous renverrait de toute façon vers l\'ophtalmologue. ' + PATHO_NOTE) : 'Dès 16 ans et tant que votre ordonnance est valable, votre opticien peut recontrôler votre vue.'}</span></div></div>`}${link('urgences', 'Quand consulter ? Les signes à surveiller')}`; };
 
 function compute() {
   const s = S.sim, age = Number(s.age), ordo = dayDate(s.ordo), val = validite(age);
@@ -445,7 +448,7 @@ function carte() {
 }
 
 function infos() {
-  const items = [['donnees', 'Vos données et votre vie privée'], ['urgences', 'Urgent ou pas ? Les symptômes à surveiller'], ['devis', 'Comprendre et comparer un devis'], ['aides', 'Les aides pour payer ses lunettes'], ['casse', 'Lunettes cassées ou perdues'], ['traitements', 'Les traitements de verres'], ['solaires', 'Seconde paire et solaires'], ['freination', 'Freination de la myopie'], ['conseils', 'Conseils pour vos yeux'], ['vue', 'Lire son ordonnance'], ['chirurgie', 'La chirurgie de la myopie'], ['securite', 'Lunettes de sécurité au travail'], ['lexique', 'Le petit lexique'], ['quiz', 'Vrai ou faux ?'], ['access', 'Affichage et lisibilité']];
+  const items = [['donnees', 'Vos données et votre vie privée'], ['urgences', 'Quand consulter ? Les signes à surveiller'], ['patho', 'Santé des yeux : les maladies fréquentes'], ['devis', 'Comprendre et comparer un devis'], ['aides', 'Les aides pour payer ses lunettes'], ['casse', 'Lunettes cassées ou perdues'], ['traitements', 'Les traitements de verres'], ['solaires', 'Seconde paire et solaires'], ['freination', 'Freination de la myopie'], ['conseils', 'Conseils pour vos yeux'], ['vue', 'Lire son ordonnance'], ['chirurgie', 'La chirurgie de la myopie'], ['securite', 'Lunettes de sécurité au travail'], ['lexique', 'Le petit lexique'], ['quiz', 'Vrai ou faux ?'], ['access', 'Affichage et lisibilité']];
   return `<h1>Infos et conseils</h1><p class="mute">Tout ce qu'il faut savoir sur vos lunettes, vos lentilles, votre audition et vos yeux.</p><div class="card list">${items.map(([k, t]) => link(k, t)).join('')}</div>`;
 }
 
@@ -458,6 +461,7 @@ function infoPage(key) {
     if (b.t === 'small') return `<p class="mute small">${esc(b.text)}</p>`;
     if (b.t === 'note') return `<div class="note n-${b.kind}">${esc(b.text)}</div>`;
     if (b.t === 'legend') return '<div class="chips"><span class="tag red">Urgences tout de suite</span><span class="tag warn">Consulter rapidement</span><span class="tag okk">Rendez-vous classique</span></div>';
+    if (b.t === 'sym') return `<div class="card n-${b.kind}"><strong>${esc(b.title)}</strong>${b.items.map(([sy, todo]) => `<div class="li"><strong>${esc(sy)}</strong>${todo ? `<span><b>Que faire :</b> ${esc(todo)}</span>` : ''}</div>`).join('')}<span><strong>${esc(b.foot)}</strong></span></div>`;
     if (b.t === 'urg') return `<div class="card n-${b.kind}"><strong>${esc(b.title)}</strong>${b.items.map(([n, q, s]) => `<div class="li"><strong>${esc(n)}</strong><span>${esc(q)} <b>${n.startsWith('Choc') ? 'Que faire :' : 'Signes :'}</b> ${esc(s)}</span></div>`).join('')}<span><strong>${esc(b.foot)}</strong></span></div>`;
     if (b.t === 'lexique') return `<div class="card list">${b.items.map(([t, d]) => `<div class="li"><strong>${esc(t)}</strong><span class="mute">${esc(d)}</span></div>`).join('')}</div>`;
     return `<div class="card">${b.title ? `<div class="row"><h2>${esc(b.title)}</h2>${b.badge ? `<span class="tag okk">${esc(b.badge)}</span>` : ''}</div>` : ''}${lines(b.lines)}${lines(b.check, 'chk')}${lines(b.plus, 'plus')}${lines(b.moins, 'moins')}${b.link ? link(b.link[0], esc(b.link[1])) : ''}</div>`;
