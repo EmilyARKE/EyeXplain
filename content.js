@@ -34,7 +34,7 @@ window.INFOS = {
     intro: 'Les maladies des yeux les plus fréquentes, expliquées simplement.',
     blocks: [
       { t: 'h2', text: 'Avec l\'âge' },
-      { t: 'card', title: 'Cataracte', lines: ['Le cristallin, la lentille naturelle de l\'œil, devient opaque avec l\'âge.', 'Signes : la vue baisse et se voile peu à peu, les couleurs ternissent, on est ébloui. Parfois une vision double en cachant un œil.', 'Elle se soigne par une opération courante, qui remplace le cristallin par un implant.'], link: ['chirurgie', 'La chirurgie des yeux'] },
+      { t: 'card', title: 'Cataracte', lines: ['Le cristallin, la lentille naturelle de l\'œil, devient opaque avec l\'âge.', 'Signes : la vue baisse et se voile peu à peu, les couleurs ternissent, on est ébloui. Parfois une vision double en cachant un œil.', 'Elle se soigne par une opération courante, qui remplace le cristallin par un implant.'], link: ['cataracte', 'L\'opération de la cataracte'] },
       { t: 'card', title: 'DMLA (dégénérescence maculaire liée à l\'âge)', lines: ['Le centre de la rétine, la macula, s\'abîme. Elle touche surtout après 50 ans.', 'Signes : les lignes droites paraissent tordues, la vue baisse, une tache sombre apparaît au centre.', 'Si les lignes se déforment d\'un coup : consultez rapidement.'] },
       { t: 'card', title: 'Glaucome chronique', lines: ['Le nerf optique s\'abîme lentement, souvent à cause d\'une pression trop forte dans l\'œil.', 'Signes : aucun au début. Le champ de vision se réduit peu à peu, sans douleur.', 'D\'où l\'intérêt d\'un contrôle régulier à partir de 40 ans, surtout s\'il y a des cas dans la famille.'] },
       { t: 'h2', text: 'Liées à une autre maladie ou à la forme de l\'œil' },
@@ -135,11 +135,28 @@ window.INFOS = {
     ]
   },
   chirurgie: {
-    title: 'La chirurgie de la myopie',
+    title: 'Se faire opérer pour ne plus porter de lunettes',
+    intro: 'Myope, hypermétrope ou astigmate ? Une opération peut corriger votre vue pour ne plus dépendre de vos lunettes ou de vos lentilles. On l\'appelle la chirurgie réfractive.',
     blocks: [
-      { t: 'card', title: 'Le principe', lines: ['Un laser modifie la forme de la cornée pour corriger la vue. Pour les très fortes corrections, on peut aussi poser un implant dans l\'œil.'] },
-      { t: 'card', title: 'Pour qui ?', check: ['Adultes, en général à partir de 18 ans.', 'Une vue stable depuis au moins 1 à 2 ans.', 'Un bilan chez un ophtalmologiste chirurgien dit si c\'est possible.'] },
-      { t: 'card', title: 'Avantages et limites', plus: ['Plus de lunettes ni de lentilles au quotidien dans la plupart des cas.'], moins: ['Non remboursée par la Sécurité sociale ; certaines mutuelles prévoient un forfait.', 'Ne protège pas de la presbytie qui arrivera avec l\'âge.'] }
+      { t: 'card', title: 'Le principe', lines: ['Un laser modifie légèrement la forme de la cornée, la « vitre » à l\'avant de l\'œil, pour que l\'image se forme bien net.', 'Pour les très fortes corrections, le chirurgien peut aussi poser un implant dans l\'œil.'] },
+      { t: 'card', title: 'Les techniques, en bref', lines: ['LASIK : le laser travaille sous un fin volet de cornée. Récupération rapide, en un ou deux jours.', 'PKR : le laser travaille directement en surface. Quelques jours d\'inconfort, mais pas de volet.', 'SMILE : le laser retire un petit disque de cornée par une mini-incision.', 'Le chirurgien choisit avec vous selon vos yeux.'] },
+      { t: 'card', title: 'Pour qui ?', check: ['Adultes, en général à partir de 18 ans.', 'Une vue stable depuis au moins 1 à 2 ans.', 'Un bilan chez un ophtalmologiste chirurgien dit si c\'est possible : épaisseur de la cornée, santé de l\'œil.'] },
+      { t: 'card', title: 'Avantages et limites', plus: ['Plus de lunettes ni de lentilles au quotidien dans la plupart des cas.', 'Opération rapide, sans hospitalisation.'], moins: ['Non remboursée par la Sécurité sociale ; certaines mutuelles prévoient un forfait.', 'Ne protège pas de la presbytie : vers 45 ans, des lunettes pour lire seront sans doute nécessaires.'] },
+      { t: 'note', kind: 'soft', text: 'Ce n\'est pas la même opération que celle de la cataracte, qui remplace le cristallin devenu opaque avec l\'âge.' },
+      { t: 'link', go: 'cataracte', text: 'L\'opération de la cataracte' }
+    ]
+  },
+  cataracte: {
+    title: 'L\'opération de la cataracte',
+    intro: 'L\'opération des yeux la plus courante en France. Elle se fait quand le voile gêne dans la vie de tous les jours.',
+    blocks: [
+      { t: 'card', title: 'Le principe', lines: ['Le chirurgien retire le cristallin, la lentille naturelle de l\'œil devenue opaque, et le remplace par un implant : une petite lentille artificielle qui reste dans l\'œil pour toujours.'] },
+      { t: 'card', title: 'Comment ça se passe ?', check: ['Une opération courte, sous anesthésie locale, le plus souvent avec de simples gouttes.', 'Vous rentrez chez vous le jour même.', 'Un œil à la fois : le deuxième est opéré quelques semaines plus tard si besoin.'] },
+      { t: 'card', title: 'Après l\'opération', check: ['Des gouttes à mettre pendant quelques semaines.', 'La vue s\'éclaircit en quelques jours.', 'Attendez le feu vert de l\'ophtalmologue, souvent environ un mois, avant de refaire vos lunettes.'] },
+      { t: 'card', title: 'Et les lunettes ensuite ?', lines: ['L\'implant le plus courant corrige la vue de loin : on garde souvent des lunettes pour lire.', 'Des implants plus élaborés réduisent le besoin de lunettes, avec un supplément qui n\'est pas remboursé.'] },
+      { t: 'card', title: 'Le remboursement', lines: ['L\'opération est prise en charge par la Sécurité sociale. Selon le chirurgien ou la clinique, des dépassements d\'honoraires peuvent rester en partie à votre charge : demandez un devis et vérifiez avec votre mutuelle.'] },
+      { t: 'note', kind: 'soft', text: 'Des mois ou des années après, la vue peut se voiler à nouveau : c\'est la « cataracte secondaire ». Elle se traite en quelques minutes au laser, sans nouvelle opération.' },
+      { t: 'link', go: 'chirurgie', text: 'Se faire opérer pour ne plus porter de lunettes' }
     ]
   },
   securite: {
