@@ -492,7 +492,8 @@ function access() {
 
 
 const PRIVACY = [
-  ['Rien n’est envoyé', 'Vos réponses, votre mutuelle et les informations sur votre famille ne sont envoyées à aucun serveur. Pas de compte, pas d’inscription, pas d’adresse e-mail.'],
+  ['Vos réponses ne sont pas envoyées', 'Vos réponses, votre mutuelle et les informations sur votre famille ne sont envoyées à aucun serveur. Pas de compte, pas d’inscription, pas d’adresse e-mail.'],
+  ['Des visites comptées anonymement', 'Pour améliorer l’application, nous comptons seulement les visites, sans cookie et sans savoir qui vous êtes : pays, type d’appareil et navigateur.'],
   ['Tout reste sur votre téléphone', 'Ce que vous saisissez reste uniquement dans votre téléphone, pour que vous retrouviez votre famille et vos rappels. Personne d’autre n’y a accès, pas même nous.'],
   ['Vos documents ne sont pas gardés', 'Quand vous scannez une ordonnance ou votre carte de mutuelle, la photo est lue directement sur votre téléphone, puis oubliée. Elle n’est ni envoyée ni conservée.'],
   ['Vous gardez la main', 'Vous pouvez tout effacer à tout moment dans Infos, rubrique « Vos données ». Supprimer l’application efface aussi tout.']
