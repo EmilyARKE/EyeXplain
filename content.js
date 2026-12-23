@@ -179,6 +179,34 @@ window.INFOS = {
       { t: 'link', go: 'patho', text: 'Santé des yeux : les maladies fréquentes' }
     ]
   },
+  mentions: {
+    title: 'Mentions légales',
+    intro: 'Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l\'économie numérique. Dernière mise à jour : décembre 2026.',
+    blocks: [
+      { t: 'card', title: 'Éditeur de l\'application', lines: ['Emily Argy, entrepreneur individuel (micro-entreprise)', 'SIREN : 131 807 257 · SIRET : 131 807 257 00012', 'Adresse : 14 boulevard Commandant René Mouchotte, 29200 Brest', 'Contact : emily.argy@icloud.com', 'Directrice de la publication : Emily Argy'] },
+      { t: 'card', title: 'Hébergeur', lines: ['Vercel Inc.', '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis', 'vercel.com'] },
+      { t: 'card', title: 'Objet de l\'application', lines: ['EyeXplain est une application d\'information gratuite sur les lunettes, les lentilles, les appareils auditifs, la santé des yeux et leur prise en charge (Sécurité sociale, mutuelle, 100 % Santé).', 'Les montants affichés sont des estimations à partir de prix moyens constatés et des informations que vous saisissez. Seuls le devis de votre professionnel de santé et les garanties de votre contrat de mutuelle font foi.'] },
+      { t: 'card', title: 'Avertissement santé', lines: ['EyeXplain informe et oriente : il ne pose aucun diagnostic et ne remplace ni une consultation, ni l\'avis de votre ophtalmologue, de votre médecin, de votre opticien ou de votre audioprothésiste.', 'En cas de doute ou de symptôme, consultez un professionnel de santé. En cas d\'urgence, appelez le 15 ou le 112.'] },
+      { t: 'card', title: 'Indépendance', lines: ['EyeXplain est un projet indépendant : il n\'est lié à aucune enseigne d\'optique, aucune mutuelle et aucun réseau de soins. Si des liens partenaires rémunérés sont ajoutés, ils seront clairement signalés et n\'entraîneront aucun surcoût pour vous.'] },
+      { t: 'card', title: 'Propriété intellectuelle', lines: ['Les textes, le logo, le nom EyeXplain et la présentation de l\'application sont la propriété de l\'éditeur. Toute reproduction sans autorisation est interdite. Les noms de mutuelles et de réseaux de soins cités appartiennent à leurs propriétaires respectifs.'] },
+      { t: 'card', title: 'Responsabilité', lines: ['L\'éditeur fait de son mieux pour fournir des informations exactes et à jour, mais ne peut garantir leur exhaustivité : les règles de remboursement et les prix évoluent. L\'éditeur ne saurait être tenu responsable d\'une décision prise sur la seule base des informations de l\'application.'] },
+      { t: 'link', go: 'confidentialite', text: 'Politique de confidentialité' }
+    ]
+  },
+  confidentialite: {
+    title: 'Politique de confidentialité',
+    intro: 'En bref : vos réponses et vos documents restent sur votre téléphone. Dernière mise à jour : décembre 2026.',
+    blocks: [
+      { t: 'card', title: 'Responsable du traitement', lines: ['Emily Argy, entrepreneur individuel, 14 boulevard Commandant René Mouchotte, 29200 Brest. Contact : emily.argy@icloud.com'] },
+      { t: 'card', title: 'Ce que vous saisissez', lines: ['Votre âge, la date de votre ordonnance, votre mutuelle, les membres de votre famille, vos rappels et vos réponses sont enregistrés uniquement dans votre téléphone (stockage local du navigateur), pour que vous les retrouviez.', 'Ces informations ne sont jamais envoyées à un serveur : ni l\'éditeur, ni personne d\'autre n\'y a accès. Il n\'y a ni compte, ni inscription.'] },
+      { t: 'card', title: 'Les scans de documents', lines: ['Quand vous scannez une ordonnance ou une carte de tiers payant, la photo est lue directement sur votre téléphone par un outil de reconnaissance de texte. Elle n\'est ni envoyée, ni conservée : seules les valeurs que vous validez sont enregistrées dans votre téléphone.'] },
+      { t: 'card', title: 'Mesure d\'audience', lines: ['Pour améliorer l\'application, nous utilisons Vercel Web Analytics, qui compte les visites sans cookie et de façon anonyme. Pour chaque visite peuvent être enregistrés : la date, la page, le site d\'où vous venez, le pays ou la région, le type d\'appareil, le système et le navigateur.', 'Aucune de vos réponses n\'est transmise. Un visiteur est reconnu par une empreinte technique effacée au bout de 24 heures : il est impossible de savoir qui vous êtes.'] },
+      { t: 'card', title: 'Hébergement', lines: ['L\'application est hébergée par Vercel Inc., société située aux États-Unis. Comme tout hébergeur, Vercel peut conserver des journaux techniques (adresse IP, date et heure) pour assurer la sécurité et le bon fonctionnement du service.'] },
+      { t: 'card', title: 'Cookies', lines: ['EyeXplain n\'utilise aucun cookie publicitaire ni de suivi. C\'est pourquoi aucun bandeau de consentement ne s\'affiche.'] },
+      { t: 'card', title: 'Vos droits', lines: ['Vos données sont dans votre téléphone : vous pouvez les effacer à tout moment dans Infos, rubrique « Vos données et votre vie privée », ou en supprimant l\'application.', 'Pour toute question, ou pour exercer vos droits (accès, rectification, effacement, opposition), écrivez à emily.argy@icloud.com. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).'] },
+      { t: 'link', go: 'mentions', text: 'Mentions légales' }
+    ]
+  },
   ordolen: {
     title: 'Lire son ordonnance de lentilles',
     blocks: [
