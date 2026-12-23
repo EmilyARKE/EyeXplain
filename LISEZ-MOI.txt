@@ -1,7 +1,7 @@
 TYSENS - mise en ligne sur Vercel (sans terminal)
 
 1. Sur github.com : bouton "+" > "New repository", nom : eyexplain, puis "Create repository".
-2. Cliquez "uploading an existing file", glissez TOUS les fichiers de ce dossier
+2. Cliquez "uploading an existing file", glissez TOUS les fichiers de ce dossier, y compris le dossier "ocr" (outil de lecture des scans)
    (pas le dossier lui-même), puis "Commit changes".
 3. Sur vercel.com : "Add New..." > "Project", importez le dépôt "eyexplain",
    laissez tous les réglages par défaut (Framework : Other), puis "Deploy".
