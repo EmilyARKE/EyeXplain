@@ -170,6 +170,15 @@ function rappels() {
 /* ---------- Écrans ---------- */
 // Styles des boutons de l'accueil, ajoutés par le script : ils s'affichent même si une ancienne page index.html est restée en mémoire.
 if (!document.getElementById('tiles-css')) { const st = document.createElement('style'); st.id = 'tiles-css'; st.textContent = '.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 16px} .tile{-webkit-appearance:none;appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:118px;padding:16px 14px;border:0;border-radius:20px;text-align:left;font:inherit;cursor:pointer;background:var(--tb);color:var(--ti)} .tile:active{transform:scale(.98)}.tile:focus-visible{outline:3px solid var(--ti);outline-offset:2px} .tile-ico{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ti)} .tile-txt{font-size:16px;font-weight:700;line-height:1.25} .t-teal{--tb:#DDF2EA;--ti:#0B5A45}.t-blue{--tb:#E3EEFA;--ti:#16508C}.t-purple{--tb:#ECEAFD;--ti:#463DA0}.t-pink{--tb:#FAE6EE;--ti:#86304C}.t-amber{--tb:#FBEBD2;--ti:#74450A}.t-coral{--tb:#FBE6DE;--ti:#8C3519} @supports (color: light-dark(#000,#fff)){.t-teal{--tb:light-dark(#DDF2EA,#123A2F);--ti:light-dark(#0B5A45,#8FE0C2)}.t-blue{--tb:light-dark(#E3EEFA,#132C47);--ti:light-dark(#16508C,#9CC5F0)}.t-purple{--tb:light-dark(#ECEAFD,#272350);--ti:light-dark(#463DA0,#C0BAF5)}.t-pink{--tb:light-dark(#FAE6EE,#3E1828);--ti:light-dark(#86304C,#F0A9C3)}.t-amber{--tb:light-dark(#FBEBD2,#3A2A12);--ti:light-dark(#74450A,#F2C77E)}.t-coral{--tb:light-dark(#FBE6DE,#3F1F13);--ti:light-dark(#8C3519,#F3AB8E)}} .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer} .tile-wide{flex-direction:row;align-items:center;width:100%;min-height:0;margin:0 0 16px}.tile-sub{font-size:14px;font-weight:500;opacity:.9}.t-green{--tb:#E4F2D9;--ti:#2F5D0E}@supports (color: light-dark(#000,#fff)){.t-green{--tb:light-dark(#E4F2D9,#1E3311);--ti:light-dark(#2F5D0E,#B5DD8C)}} .a-contrast .tile{border:2px solid var(--ti)} '; document.head.appendChild(st); }
+const SITE_URL = 'https://eyexplain.vercel.app/';
+async function shareApp(btn, text) {
+  const msg = text || 'Je te conseille EyeXplain : une appli gratuite qui explique tout sur les lunettes, les lentilles et les appareils auditifs (ordonnance, remboursements, reste à charge).';
+  try {
+    if (navigator.share) { await navigator.share({ title: 'EyeXplain', text: msg, url: SITE_URL }); return; }
+    await navigator.clipboard.writeText(msg + ' ' + SITE_URL);
+    const old = btn.textContent; btn.textContent = 'Lien copié : collez-le dans un message'; setTimeout(() => { btn.textContent = old; }, 2500);
+  } catch (e) { /* partage annulé */ }
+}
 const ICO = {"ordo": "<path d=\"M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/>", "lun": "<circle cx=\"6.5\" cy=\"14\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"14\" r=\"3.5\"/><path d=\"M10 14c1.3-1 2.7-1 4 0M3 14l1.5-6M21 14l-1.5-6\"/>", "len": "<path d=\"M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z\"/>", "aud": "<path d=\"M7 9a5 5 0 0 1 10 0c0 3-2 4-3 5.5S13 18 11 19a2.5 2.5 0 0 1-3.5-1.5\"/><path d=\"M10 9.5a2 2 0 0 1 4 0\"/>", "mag": "<path d=\"M4 10h16l-1.5-5h-13zM5 10v10h14V10M10 20v-5h4v5\"/>", "oeil": "<path d=\"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "urg": "<path d=\"M12 4 2.5 20h19z\"/><path d=\"M12 10v4M12 17v.5\"/>"};
 const ico = (k) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
 const tile = (go, k, color, label) => `<button class="tile t-${color}" data-go="${go}"><span class="tile-ico">${ico(k)}</span><span class="tile-txt">${label}</span></button>`;
@@ -186,7 +195,8 @@ function home() {
     ${tile('sante', 'mag', 'amber', 'Magasin ou ophtalmo ?')}
     ${tile('patho', 'oeil', 'green', 'Santé des yeux')}
   </div>
-  <button class="tile tile-wide t-coral" data-go="urgences"><span class="tile-ico">${ico('urg')}</span><span><span class="tile-txt">Quand consulter ?</span><br><span class="tile-sub">Les signes qui doivent vous faire consulter</span></span></button>`;
+  <button class="tile tile-wide t-coral" data-go="urgences"><span class="tile-ico">${ico('urg')}</span><span><span class="tile-txt">Quand consulter ?</span><br><span class="tile-sub">Les signes qui doivent vous faire consulter</span></span></button>
+  <button class="btn ghost" data-act="share">Partager EyeXplain avec un proche</button>`;
 }
 function lire() {
   return `${head('Lire mon ordonnance', 'Accueil')}<p class="mute">Quelle ordonnance voulez-vous comprendre ?</p>
@@ -451,6 +461,7 @@ function carte() {
 function infos() {
   const items = [['donnees', 'Vos données et votre vie privée'], ['urgences', 'Quand consulter ? Les signes à surveiller'], ['patho', 'Santé des yeux : les maladies fréquentes'], ['grossesse', 'Grossesse et vision'], ['devis', 'Comprendre et comparer un devis'], ['aides', 'Les aides pour payer ses lunettes'], ['casse', 'Lunettes cassées ou perdues'], ['traitements', 'Les traitements de verres'], ['solaires', 'Seconde paire et solaires'], ['freination', 'Freination de la myopie'], ['conseils', 'Conseils pour vos yeux'], ['vue', 'Lire son ordonnance'], ['chirurgie', 'Se faire opérer pour ne plus porter de lunettes (myopie, hypermétropie, astigmatisme)'], ['cataracte', 'L’opération de la cataracte'], ['securite', 'Lunettes de sécurité au travail'], ['lexique', 'Le petit lexique'], ['quiz', 'Vrai ou faux ?'], ['access', 'Affichage et lisibilité']];
   return `<h1>Infos et conseils</h1><p class="mute">Tout ce qu'il faut savoir sur vos lunettes, vos lentilles, votre audition et vos yeux.</p><div class="card list">${items.map(([k, t]) => link(k, t)).join('')}</div>
+  <button class="btn ghost" data-act="share">Partager EyeXplain avec un proche</button>
   <p class="mute small" style="text-align:center"><button class="linkbtn" data-go="mentions">Mentions légales</button> · <button class="linkbtn" data-go="confidentialite">Politique de confidentialité</button></p>`;
 }
 
@@ -477,7 +488,7 @@ function quiz() {
   if (S.quiz.cat !== S.tab) S.quiz = { i: 0, pick: null, score: 0, cat: S.tab };
   const q = S.quiz, list = QUIZ[q.cat];
   const seg = `<div class="seg" role="group" aria-label="Thème du quiz">${Object.keys(QUIZ_CAT).map((k) => `<button data-tab="${k}" ${pr(q.cat === k)}>${QUIZ_CAT[k]}</button>`).join('')}</div>`;
-  if (q.i >= list.length) return `${head('Vrai ou faux ?')}${seg}<div class="hero"><h1>${q.score} / ${list.length}</h1><p>${q.score === list.length ? 'Parfait, vous connaissez le sujet !' : 'Vous en savez maintenant un peu plus.'}</p><button class="btn light" data-act="quizreset">Recommencer</button></div>`;
+  if (q.i >= list.length) return `${head('Vrai ou faux ?')}${seg}<div class="hero"><h1>${q.score} / ${list.length}</h1><p>${q.score === list.length ? 'Parfait, vous connaissez le sujet !' : 'Vous en savez maintenant un peu plus.'}</p><button class="btn light" data-act="share" data-text="J’ai eu ${q.score}/${list.length} au quiz « Vrai ou faux » d’EyeXplain sur ${{ lunettes: 'les lunettes', lentilles: 'les lentilles', audition: 'l’audition' }[q.cat]}. À toi de jouer !">Défier un proche</button><button class="btn light" data-act="quizreset">Recommencer</button></div>`;
   const [text, ans, expl] = list[q.i], picked = q.pick;
   const st = (v) => (picked === null ? '' : v === ans ? 'good' : picked === v ? 'bad' : '');
   return `${head('', `${QUIZ_CAT[q.cat]} · question ${q.i + 1} sur ${list.length}`)}${seg}
@@ -573,6 +584,7 @@ document.addEventListener('click', (e) => {
   else if (d.act) {
     const a = d.act; top = true;
     if (a === 'back') back();
+    else if (a === 'share') { shareApp(b, d.text); return; }
     else if (a === 'rewelcome') { reset('welcome'); }
     else if (a === 'welcome-legal') { S.welcomed = true; reset('infos'); go(d.to); }
     else if (a === 'welcome') { S.welcomed = true; reset('home'); }
